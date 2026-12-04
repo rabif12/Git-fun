@@ -1,17 +1,17 @@
 import './App.css'
 
-function HeaderInputForm(){
+function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
   return(
     <div className='input-div'>
       <p className='login-title'>login</p>
-      <input type="text" placeholder='username' />
-      <input type="text" placeholder='trustID' />
+      <input type="text" placeholder={`${inputPlaceholderUsername}...`} />
+      <input type="password" placeholder={`${inputPlaceholderPassword}...`} />
 
       <button
-      className='submit-btn'
+        className='submit-btn'
         type="button"
         onClick={() => {
-          setTrustId("");
+          console.log("yurp")
         }}
       >
         submit
@@ -23,7 +23,7 @@ function HeaderInputForm(){
 
 //-----building s dummy component jus tto see how it would be built.
 
-function HeaderTitleText(){
+function HeaderTitleText({displayText}){
   return(
     <div className='indroduction-div'>
       <p>Hello,</p>
@@ -33,6 +33,7 @@ function HeaderTitleText(){
       <p>Please keep your personal information private and do not trust anyone with your trustID.</p>
       <p>In no event shall we be held liable for any direct, indirect, incidental, consequential, or punitive damages whatsoever, including, without limitation, any financial, spiritual, or intellectual property losses arising out of or in connection with your use of this service.</p>
       <p>Bene tibi eveniat</p>
+      <p>{displayText}</p>
 
     </div>
   )
@@ -42,8 +43,8 @@ function App() {
 
   return (
     <>
-      <HeaderTitleText />
-      <HeaderInputForm />
+      <HeaderTitleText displayText='prop here displayText' />
+      <HeaderInputForm inputPlaceholderUsername='username' inputPlaceholderPassword='password' />
     </>
   )
 }
