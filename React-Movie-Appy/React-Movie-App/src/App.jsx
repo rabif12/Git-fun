@@ -2,10 +2,11 @@ import './App.css'
 
 function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
   return(
+    <>
     <div className='input-div'>
       <p className='login-title'>login</p>
-      <input type="text" placeholder={`${inputPlaceholderUsername}...`} />
-      <input type="password" placeholder={`${inputPlaceholderPassword}...`} />
+      <input id="imput-id" type="text" placeholder={`${inputPlaceholderUsername}...`} />
+      <input id="imput-pass" type="password" placeholder={`${inputPlaceholderPassword}...`} />
 
       <button
         className='submit-btn'
@@ -18,6 +19,8 @@ function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
       </button>
 
     </div>
+    <div className="the-movie-div"></div>
+    </>
   )
 }
 
