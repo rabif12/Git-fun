@@ -1,6 +1,11 @@
-import './App.css'
+import './App.css';
+import MovieCard from '../components/MovieCard';
+import Home from '../pages/Home';
 
 function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
+
+  const movieNumber =1;
+
   return(
     <>
     <div className='input-div'>
@@ -19,7 +24,21 @@ function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
       </button>
 
     </div>
-    <div className="the-movie-div"></div>
+    <div className="the-movie-div">
+
+      {movieNumber === 1 ? (
+        <MovieCard movie={{title: "tims Film", release_date: "2012"}} />
+        ) : (
+        <MovieCard movie={{title: "joes Film", release_date: "2002"}} />
+        )}
+
+      <MovieCard movie={{title: "bobs Film", release_date: "2011"}}/>
+      <MovieCard movie={{title: "gorges Film", release_date: "1990"}}/>
+
+    </div>
+    <div className="home-page">
+      <Home />
+    </div>
     </>
   )
 }
