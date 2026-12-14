@@ -1,5 +1,8 @@
 import './App.css';
+import {Routes, Route} from "react-router-dom"
 import MovieCard from '../components/MovieCard';
+import NavBar from "../components/NavBar";
+import FavoritesPage from '../pages/Favorites';
 import Home from '../pages/Home';
 
 function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
@@ -24,7 +27,7 @@ function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
       </button>
 
     </div>
-    <div className="the-movie-div">
+    {/* <div className="the-movie-div">
 
       {movieNumber === 1 ? (
         <MovieCard movie={{title: "tims Film", release_date: "2012"}} />
@@ -38,7 +41,7 @@ function HeaderInputForm({inputPlaceholderPassword, inputPlaceholderUsername}){
     </div>
     <div className="home-page">
       <Home />
-    </div>
+    </div> */}
     </>
   )
 }
@@ -65,8 +68,22 @@ function App() {
 
   return (
     <>
-      <HeaderTitleText displayText='prop here displayText' />
-      <HeaderInputForm inputPlaceholderUsername='username' inputPlaceholderPassword='password' />
+      {/* had to test out components and props for learning */}
+      {/* <HeaderTitleText displayText='prop here displayText' />
+      <HeaderInputForm inputPlaceholderUsername='username' inputPlaceholderPassword='password' /> */}
+
+      <div>
+        <NavBar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/favorites" element={<FavoritesPage />} />
+          </Routes>
+        </main>
+      </div>
+      
+
+
     </>
   )
 }

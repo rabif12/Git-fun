@@ -17,7 +17,7 @@ function MovieCard({movie}){
 
       <div className="movie-overlay">
 
-        <button className="favortie-btn" onClick={onFavoriteClick}>click like btn</button>
+        <button className="favortie-btn" onClick={onFavoriteClick}>❤️</button>
 
       </div>
 
